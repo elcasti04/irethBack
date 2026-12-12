@@ -3,6 +3,7 @@ import certificadosRouter from '../routes/certificados.routes.js'
 import userRouter from '../routes/user.routes.js'
 import projectsRouter from '../routes/projects.routes.js'
 import opinionesRouter from '../routes/opiniones.routes.js'
+import loginRouter from '../routes/auth.routes.js'
 
 import cors from 'cors'
 import helmet from 'helmet'
@@ -20,6 +21,7 @@ app.use(cors({
 
 
 app.use(certificadosRouter)
+app.use('/login', loginRouter)
 app.use('/usuario', userRouter)
 app.use('/projectos', projectsRouter)
 app.use('/opiniones', opinionesRouter)
