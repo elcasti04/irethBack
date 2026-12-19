@@ -6,7 +6,7 @@ const sequelize = new Sequelize(process.env.DATA_BASE_URL, {
     define: {
         schema: 'public'
     },
-    logging: console.log,
+    logging: false,
 });
 
 export default sequelize;

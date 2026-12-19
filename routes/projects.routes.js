@@ -1,12 +1,13 @@
 import { Router } from "express";
-import { getAllProjects, getOneProject, createProject, deleteProject } from '../controllers/projects.controller.js'
+import { getProyectos, getProyectoById, createProyecto, updateProyecto, deleteProyecto } from '../controllers/projects.controller.js'
 import { authMiddleware, verifyAdmin } from '../middleware/auth.middleware.js'
 
 const router = Router()
 
-router.get('/', getAllProjects)
-router.get('/', getOneProject)
-router.post('/', authMiddleware, verifyAdmin, createProject)
-router.delete('/', authMiddleware, verifyAdmin, deleteProject)
+router.get('/', getProyectos)
+router.get('/:id', getProyectoById)
+router.post('/', authMiddleware, verifyAdmin, createProyecto)
+router.put('/:id', authMiddleware, verifyAdmin, updateProyecto)
+router.delete('/:id', authMiddleware, verifyAdmin, deleteProyecto)
 
 export default router

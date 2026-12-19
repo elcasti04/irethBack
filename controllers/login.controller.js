@@ -7,29 +7,47 @@ export const Login = async (req, res) => {
     try {
         const { correo, contraseña } = req.body || {};
 
-        if (typeof correo !== "string" || typeof contraseña !== "string" || !correo.trim() || !contraseña) {
+        if (
+            typeof correo !== "string" ||
+            typeof contraseña !== "string" ||
+            !correo.trim() ||
+            !contraseña
+        ) {
             return res.status(400).json({
                 message: "Correo y contraseña son obligatorios"
             });
         }
 
         const secret = process.env.JWT_SECRET;
+
         if (!secret || secret.length < 32) {
-            return res.status(500).json({ message: "Autenticacion no disponible" });
+            return res.status(500).json({
+                message: "Autenticacion no disponible"
+            });
         }
 
         const user = await User.scope(null).findOne({
-            where: { correo: correo.trim().toLowerCase() },
-            attributes: ["id", "nombre", "correo", "contraseña", "rol"]
+            where: {
+                correo: correo.trim().toLowerCase()
+            },
+            attributes: [
+                "id",
+                "userName",
+                "correo",
+                "password",
+                "rol"
+            ]
         });
 
         if (!user) {
-            return res.status(401).json({ message: "Credenciales incorrectas" });
+            return res.status(401).json({
+                message: "Credenciales incorrectas"
+            });
         }
 
         const correctPassword = await bcrypt.compare(
             contraseña,
-            user.contraseña
+            user.password
         );
 
         if (!correctPassword) {
@@ -56,7 +74,7 @@ export const Login = async (req, res) => {
             token,
             user: {
                 id: user.id,
-                nombre: user.nombre,
+                userName: user.userName,
                 correo: user.correo,
                 rol: user.rol
             }
@@ -66,7 +84,7 @@ export const Login = async (req, res) => {
         console.error("Error en Login:", error);
 
         return res.status(500).json({
-            message: "Error en el login",
+            message: "Error interno en el login"
         });
     }
 };

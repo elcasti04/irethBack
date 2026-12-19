@@ -7,10 +7,10 @@ import { authMiddleware, verifyAdmin } from "../middleware/auth.middleware.js";
 const router = Router()
 
 
-router.use(authMiddleware);
+// router.use(authMiddleware);
 
-router.get('/perfil', getProfile)
-router.use(verifyAdmin)
+router.get('/perfil', authMiddleware, getProfile)
+router.use(authMiddleware, verifyAdmin)
 
 router.get('/', getUsers)
 // router.get('/resenas', getAllReseñas)

@@ -8,9 +8,13 @@ export const Projects = sequelize.define('Projects', {
         autoIncrement: true,
         allowNull: false
     },
-    titulo: {
+    nombre: {
         type: DataTypes.STRING,
         allowNull: false
+    },
+    titulo: {
+        type: DataTypes.STRING,
+        allowNull: true
     },
     descripcion: {
         type: DataTypes.TEXT,
@@ -23,5 +27,10 @@ export const Projects = sequelize.define('Projects', {
     enlace: {
         type: DataTypes.STRING,
         allowNull: true
+    },
+    tipo: {
+        type: DataTypes.STRING,
+        allowNull: false,
+        defaultValue: 'personal'
     }
 })

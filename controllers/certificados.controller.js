@@ -3,28 +3,37 @@ import { Certificados } from '../models/certificados.model.js'
 export const getAllCertificados = async (req, res) => {
     try {
         const certificados = await Certificados.findAll()
-
-        res.status(200).json(certificados)
+        return res.status(200).json(certificados)
     } catch (error) {
-        console.error({ message: 'error al obtener los certificados', error })
+        console.error('Error al obtener certificados:', error)
+        return res.status(500).json({ message: 'Error al obtener los certificados' })
     }
 }
 
 export const createCertificado = async (req, res) => {
     try {
-        const { enlace } = req.body
-        if(!enlace){ 
-            res.status(400).json({ message: 'Faltan Datos' })
+        const body = req.body || {}
+        const title = typeof body.title === 'string'
+            ? body.title.trim()
+            : typeof body.nombre === 'string'
+                ? body.nombre.trim()
+                : ''
+        const file = typeof body.file === 'string'
+            ? body.file.trim()
+            : typeof body.enlace === 'string'
+                ? body.enlace.trim()
+                : ''
+        if (!title || !file) {
+            return res.status(400).json({ message: 'Nombre y enlace son obligatorios' })
         }
-
         const newCertificado = await Certificados.create({
-            enlace
+            title,
+            file
         })
-
-        res.status(201).json(newCertificado)
-
+        return res.status(201).json(newCertificado)
     } catch (error) {
-        console.error({ message: 'Error al crear el certificado', error })
+        console.error('Error al crear certificado:', error)
+        return res.status(500).json({ message: 'Error al crear el certificado' })
     }
 }
 
@@ -32,15 +41,11 @@ export const deleteCertificado = async (req, res) => {
     const { id } = req.params
     try {
         const certificado = await Certificados.findByPk(id)
-
-        if(!certificado){
-            res.status(404).json({ message: 'No se encontro el recurso' })
-        }
-
+        if (!certificado) return res.status(404).json({ message: 'Certificado no encontrado' })
         await certificado.destroy()
-
-        res.status(200).json({ message: 'Certificado eliminado' })
+        return res.status(200).json({ message: 'Certificado eliminado' })
     } catch (error) {
-        res.status(500).json({ message: 'Error al eliminar el certificado', error })
+        console.error('Error al eliminar certificado:', error)
+        return res.status(500).json({ message: 'Error al eliminar el certificado' })
     }
 }

@@ -6,6 +6,6 @@ const router = Router()
 
 router.get('/certificados', getAllCertificados)
 router.post('/certificados', authMiddleware, verifyAdmin, createCertificado)
-router.delete('/certificados', authMiddleware, verifyAdmin, deleteCertificado)
+router.delete('/certificados/:id', authMiddleware, verifyAdmin, deleteCertificado)
 
 export default router

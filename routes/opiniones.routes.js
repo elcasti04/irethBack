@@ -6,6 +6,6 @@ const router = Router()
 
 router.get('/', getAllOpiniones)
 router.post('/', createOpinion)
-router.delete('/', authMiddleware, verifyAdmin, deleteOpinion)
+router.delete('/:id', authMiddleware, verifyAdmin, deleteOpinion)
 
 export default router
